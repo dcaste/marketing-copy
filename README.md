@@ -1,33 +1,33 @@
-# Marketing Copywriting
+# Marketing copywriting
 
 ![Marketing Copywriting skill](marketing-copywriting-skill.png)
 
-## Generic prompt in. Generic copy out.
+## Named copywriting techniques for AI agents
 
-Marketing Copywriting gives any AI agent 63 named rhetorical and persuasion techniques to turn a copy goal, or a weak draft, into a deliberate direction. It recommends the technique that fits, explains why, and returns labeled options you can actually choose between.
+Marketing Copywriting gives any AI agent 63 named rhetorical and persuasion techniques. Give it a copy brief, submitted copy, or both. It recommends techniques that fit the funnel stage and channel, explains why, and returns labeled copy options you can compare.
 
-Use it to create or improve headlines, taglines, CTAs, ads, email subject lines, social captions, and landing-page copy, without settling for another vague rewrite.
+Use it to create or improve headlines, taglines, CTAs, ads, email subject lines, social captions, and landing-page copy.
 
-**This skill only runs when you ask for it by name.** See [How to use it](#how-to-use-it).
+**This skill runs only when you ask for it by name.** See [How to use it](#how-to-use-it).
 
 ## What it does
 
-Given a goal, existing copy, or both, the skill:
+Given a copy brief, submitted copy, or both, the skill:
 
 1. states its assumptions and asks one useful follow-up when context is missing;
 2. diagnoses submitted copy before rewriting it;
 3. recommends techniques that fit the copy's funnel stage and channel, and explains why;
 4. writes the requested number of labeled copy options;
-5. checks each option actually delivers on its named technique before showing it; and
+5. checks each option against its technique rule and anti-slop rules before showing it; and
 6. suggests a next refinement or test.
 
-Ask it to change or expand on an option later, and it keeps using the same technique unless you ask otherwise, no unannounced switching.
+When you ask to change or expand a copy option later, the skill keeps the same technique unless you ask for a different one.
 
-A goal alone or an existing line alone is enough to begin. The skill pauses only when missing information could make a claim inaccurate or unsafe.
+A goal alone or submitted copy alone is enough to begin. The skill pauses only when missing information could make a claim inaccurate or unsafe.
 
 ## How to use it
 
-Copy the `marketing-copywriting/` directory, including `references/`, into your agent's skills directory. It's self-contained, so the same folder works everywhere.
+Copy the `marketing-copywriting/` directory, including `references/`, into your agent's skills directory. The folder is self-contained, so the same copy works across agents.
 
 | Agent | Project install location |
 | --- | --- |
@@ -39,17 +39,17 @@ Copy the `marketing-copywriting/` directory, including `references/`, into your 
 
 Restart or reload your agent after installing.
 
-Name the skill explicitly every time. In Claude Code, the `disable-model-invocation` setting stops it from firing on its own even when your prompt is about marketing copy; call it with `/marketing-copywriting`, or by asking in plain language ("use the marketing-copywriting skill to..."). Other agents may not support that setting, so name it the same way there too.
+Name the skill explicitly every time. In Claude Code, `disable-model-invocation` stops it from firing on its own even when your prompt is about marketing copy. Call it with `/marketing-copywriting`, or ask in plain language ("use the marketing-copywriting skill to..."). Other agents may not support that setting, so name it the same way there too.
 
-Then include any details you have: goal, product, audience, channel, tone, output type, or existing copy. None are required.
+Include any details you have: goal, product, audience, channel, tone, output type, or submitted copy. None are required.
 
-For a terse expert response, start with **`Direct mode:`** or **`Just the copy:`**. The skill still names the recommended technique, but skips exploratory advice unless you ask for it.
+For a terse response, start with **`Direct mode:`** or **`Just the copy:`**. The skill still names the recommended technique, but skips exploratory advice unless you ask for it.
 
 ### Goal-only copy
 
 > Write three homepage headlines to get demo bookings for a payroll app for small businesses.
 
-The skill recommends conversion-oriented techniques, explains the fit, and returns exactly three labeled headlines.
+The skill recommends conversion-oriented techniques, explains the fit, and returns three labeled headlines.
 
 ### Diagnose and rewrite submitted copy
 
@@ -61,25 +61,25 @@ The skill explains what the line communicates, identifies its limitation, recomm
 
 > Direct mode: give me three email subject lines for a spring restaurant promotion. Playful tone.
 
-The response stays concise: a one-line recommendation and three labeled subject lines.
+The response returns a one-line recommendation and three labeled subject lines.
 
 ## Technique examples
 
-The library has 63 techniques. These examples show one from each group; see the [complete technique library](marketing-copywriting/references/copywriting-techniques.md) for construction rules, examples, usage guidance, and risks for every technique.
+The library has 63 techniques. These examples show one from each group. See the [complete technique library](marketing-copywriting/references/copywriting-techniques.md) for construction rules, examples, usage guidance, and risks for every technique.
 
 | Group | Example technique | Example |
 | --- | --- | --- |
-| Sound & Rhythm | Asyndeton | "Plan. Publish. Grow." |
-| Meaning & Contrast | Antithesis | "Less busywork. More best work." |
-| Tone & Brand Personality | Self-Deprecation | "Our first prototype had feelings. Mostly panic." |
-| Persuasion Structures | Time to Value | "From signup to first report in ten minutes." |
-| Positioning, Pain & Competition | Stop the Pain | "Stop losing leads to an inbox nobody owns." |
+| Sound and rhythm | Asyndeton | "Plan. Publish. Grow." |
+| Meaning and contrast | Antithesis | "Less busywork. More best work." |
+| Tone and brand personality | Self-Deprecation | "Our first prototype had feelings. Mostly panic." |
+| Persuasion structures | Time to Value | "From signup to first report in ten minutes." |
+| Positioning, pain, and competition | Stop the Pain | "Stop losing leads to an inbox nobody owns." |
 
 ## Contents
 
 ```text
 marketing-copywriting/
-├── SKILL.md                          # Agent-neutral workflow
+├── SKILL.md                          # Agent-neutral workflow and anti-slop rules
 └── references/
     └── copywriting-techniques.md     # 63-technique library and usage guide
 ```
