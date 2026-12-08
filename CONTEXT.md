@@ -9,7 +9,7 @@ A short, reasoned selection of copywriting techniques suited to a copy brief; it
 _Avoid_: method suggestion, optional recommendation
 
 **Copy option.**
-One labeled piece of generated marketing copy. The requested number of options is the total response count, distributed across recommended techniques; when omitted, the default is three.
+One labeled piece of generated marketing copy. For short copy, the requested number of options is the total response count, distributed across recommended techniques (defaulting to three when omitted). For a singular long-form asset such as a landing page, the default is one structured draft unless multiple directions are requested.
 _Avoid_: variants per technique
 
 **Copy brief.**
@@ -29,7 +29,7 @@ A portable request style, such as "Direct mode" or "Just the copy", for users wh
 _Avoid_: agent-specific slash command
 
 **Technique library.**
-The complete reference of 63 copywriting techniques in `references/copywriting-techniques.md`. It is the single source of truth; the README shows representative examples and links to it.
+The complete reference of 63 copywriting techniques in `references/index.md` (index, quick reference, and usage guide) and `references/group-a.md` through `references/group-e.md` (full rules and examples by group). Together they are the single source of truth without duplication; the README shows representative examples and links to `references/index.md`.
 _Avoid_: duplicated technique catalog
 
 **Agent integration.**
