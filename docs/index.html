@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing Copywriting skill</title>
+<meta name="description" content="An agent skill with 63 named copywriting techniques. It recommends the one that fits, explains why, and returns labeled options.">
+<link rel="canonical" href="https://dcaste.github.io/marketing-copy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Named copywriting techniques for AI agents">
+<meta property="og:description" content="A free agent skill with 63 techniques, and a reason for every line it writes.">
+<meta property="og:url" content="https://dcaste.github.io/marketing-copy/">
+<meta property="og:image" content="https://dcaste.github.io/marketing-copy/with.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffdf3d'/%3E%3Cpath d='M5 12h22M5 21h13' stroke='%23131313' stroke-width='4'/%3E%3Cpath d='M3 14 29 9' stroke='%23d9202a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6d1,#161616);--ink:light-dark(#131313,#f4f4f1);--soft:light-dark(#55554f,#b5b5ad);--rule:light-dark(#e2d6a3,#3a3a37);
+--lemon:#ffdf3d;--black:#131313;--red:light-dark(#c8141f,#ff6b70)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Nunito,"Trebuchet MS",Verdana,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3,p,ol,ul,dl,dd,pre,blockquote{margin:0}
+h1,h2,.new{font-weight:900;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,52px)}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:18px;line-height:1.3}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.lead{max-width:62ch;margin-top:14px;color:var(--soft)}
+code,pre{font:15px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+code{overflow-wrap:anywhere}
+
+.top{background:var(--lemon);color:var(--black);--red:#c8141f}
+.top .band{padding-top:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding:10px max(5vw,16px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+nav a:first-child{font-weight:800;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(20px,3vw,44px)}
+.hero p.say{margin:20px 0 26px;font-size:19px;max-width:46ch}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--black);border-radius:14px;font-weight:700;text-decoration:none}
+.btn.fill{background:var(--black);color:#fff}
+.btn:hover{background:#fff;color:var(--black)}
+.sheet{border-radius:20px;background:#fff;padding:clamp(20px,3vw,40px);box-shadow:10px 10px 0 var(--black)}
+.old{position:relative;display:inline-block;font-size:clamp(20px,2.4vw,28px);font-weight:500;color:#55554f}
+.old svg{position:absolute;inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible}
+.sheet .new{font-size:clamp(28px,3.7vw,46px);min-height:4.2em;margin:18px 0 16px;display:flex;align-items:center}
+.why{min-height:3.1em;font-size:16px}
+.why b{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sheet .chips{margin-top:20px;padding-top:20px;border-top:2px solid var(--black)}
+.chips button{min-height:44px;padding:0 14px;background:none;border:1.5px solid currentColor;border-radius:14px;font-size:15px;font-weight:600}
+.chips button:hover{text-decoration:underline}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sheet .chips [aria-pressed=true]{background:var(--black);color:#fff}
+.tiny{font-size:14px;margin-top:14px;color:#55554f}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;background:#131313}
+.pair img{display:block;width:100%;height:100%;object-fit:cover}
+
+.reply{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);margin-top:36px}
+.ask{border-radius:20px;background:var(--lemon);color:var(--black);padding:24px}
+.ask p{font-size:21px;line-height:1.35;font-weight:600;margin-top:10px}
+.checks p{margin-top:16px;font-size:16px;color:var(--soft)}
+.reply dl{border-top:2px solid var(--ink)}
+.reply dl>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--rule)}
+dt{font-weight:700}
+dd li+li{margin-top:12px}
+dd ol{padding-left:1.3em}
+dd li b{display:block;font-size:21px;line-height:1.3}
+
+.tools{display:flex;flex-wrap:wrap;gap:16px;margin:28px 0 20px;align-items:end}
+.tools label{flex:1 1 220px;font-weight:600;font-size:15px}
+.tools .chips{flex:3 1 560px}
+input{display:block;width:100%;height:44px;margin-top:6px;padding:0 12px;font-size:16px;font-weight:400;background:light-dark(#fff,#161616);border:1.5px solid var(--ink);border-radius:14px}
+#list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px;border-top:2px solid var(--ink)}
+#list li{padding:20px 0 22px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+#list h3 a{font-size:21px;font-weight:800;text-decoration:none}
+#list h3 a:hover{text-decoration:underline}
+#list p{font-size:16px}
+#list .eg{font-weight:600}
+#list small{font-size:14px;color:var(--soft);margin-top:auto}
+#count{font-size:15px;color:var(--soft);margin-bottom:12px}
+
+.dark{background:light-dark(#131313,#000);color:#f4f4f1;--ink:#f4f4f1;--bg:#131313;--soft:#b5b5ad;--rule:#3a3a37;--red:#ffdf3d}
+.setup{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.box{overflow:hidden;background:#fff;color:#131313;margin-top:16px;border-radius:14px}
+.box pre{overflow-x:auto;padding:20px}
+.box div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-bottom:1px solid #d9d9d2;font-size:15px}
+.copy{min-height:44px;padding:0 16px;background:var(--lemon);color:#131313;border:0;border-radius:14px;font-weight:700;font-size:15px}
+.copy:hover{text-decoration:underline}
+.note{margin-top:18px;font-size:16px;color:var(--soft)}
+
+#asks{list-style:none;padding:0;margin-top:32px;border-top:2px solid var(--ink)}
+#asks li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr) auto;gap:8px 28px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
+#asks span{color:var(--soft);font-size:16px;display:block}
+#asks p{font-size:19px;line-height:1.4}
+footer{background:var(--lemon);color:var(--black);--red:#c8141f}
+footer .in{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end}
+footer p{margin-top:12px}
+@media(max-width:860px){
+.hero,.reply,.setup{grid-template-columns:minmax(0,1fr)}
+.sheet{box-shadow:6px 6px 0 var(--black)}
+}
+@media(max-width:600px){
+nav{column-gap:14px}
+nav a{font-size:16px}
+nav a:first-child{width:100%}
+.pair{grid-template-columns:1fr}
+.reply dl>div,#asks li{grid-template-columns:minmax(0,1fr)}
+#asks .copy{justify-self:start}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<nav aria-label="Main"><a href="#top">Marketing Copywriting</a><a href="#reply">What you get</a><a href="#library">Techniques</a><a href="#install">Install</a><a href="https://github.com/dcaste/marketing-copy">GitHub</a></nav>
+<div class="band" id="top"><div class="in hero">
+<div>
+<h1>Named copywriting techniques for AI agents</h1>
+<p class="say">Give your agent a goal or a weak line. This skill picks from 63 techniques, tells you why they fit, and labels every option so you can compare them.</p>
+<div class="act"><a class="btn fill" href="#install">Install the skill</a><a class="btn" href="#library">Browse techniques</a></div>
+</div>
+<div class="sheet">
+<p class="old"><s style="text-decoration:none">We make accounting easy.</s><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 25C25 17 60 23 99 14" fill="none" stroke="#d9202a" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></p>
+<div aria-live="polite">
+<p class="new" id="new">Messy receipts. Clean books.</p>
+<p class="why" id="why"><b>Antithesis.</b> Pair two clear opposites in the same line.</p>
+</div>
+<div class="chips" id="demo" role="group" aria-label="Rewrite with a technique"></div>
+<p class="tiny">Sample rewrites for a bookkeeping service. Pick a technique to change the line.</p>
+</div>
+</div></div>
+</header>
+
+<main>
+<div class="pair">
+<img src="without.jpg" width="1254" height="622" alt="Without the Marketing Copywriting skill: a man frowns at his laptop beside a whiteboard note reading low results.">
+<img src="with.jpg" width="1254" height="620" alt="With the Marketing Copywriting skill: the same man sips lemonade at his laptop beside a note reading high results.">
+</div>
+
+<section class="band" id="reply"><div class="in">
+<h2>A reason comes with every line</h2>
+<p class="lead">Give it a goal, a weak draft, or both. It won’t hold you up over ordinary missing details: it states its assumptions, asks one useful question, and starts writing.</p>
+<div class="reply">
+<div><div class="ask"><h3>You ask</h3><p>Improve this line for a bookkeeping service: “We make accounting easy.” Our goal is more consultation bookings.</p></div>
+<div class="checks"><p>Before you see an option, the skill checks that it follows its technique’s rule, invents no numbers or guarantees, and avoids AI clichés.</p><p>Ask for changes and it keeps the technique, or tells you why it switched.</p><p>The response here is a sample in the skill’s format.</p></div></div>
+<dl>
+<div><dt>Assumptions</dt><dd>Small-business owners, reading a landing page. Is there one task they most want off their plate?</dd></div>
+<div><dt>Copy diagnosis</dt><dd>It promises ease, but any competitor could say the same. No pain, no result, no reason to book. Replace it.</dd></div>
+<div><dt>Recommended techniques</dt><dd>Stop the Pain, because the frustration is specific and familiar. This Into That, because the before and after are easy to picture.</dd></div>
+<div><dt>Copy options</dt><dd><ol>
+<li><b>“Stop spending Sundays with your receipts. We sort them for you.”</b> Stop the Pain</li>
+<li><b>“Goodbye, shoebox of receipts. We keep your books up to date.”</b> Stop the Pain</li>
+<li><b>“We turn your shoebox of receipts into books you can read.”</b> This Into That</li></ol></dd></div>
+<div><dt>Next step</dt><dd>Test option 1 against option 3 to see whether the pain or the result books more consultations.</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="band" id="library" style="padding-top:0"><div class="in">
+<h2>Browse all 63 techniques</h2>
+<p class="lead">Each one has a rule and an example here. Open a technique to see its full entry, including its risks.</p>
+<div class="tools"><div class="chips" id="groups" role="group" aria-label="Technique group"></div>
+<label for="q">Search all techniques<input id="q" type="search" placeholder="Try “question” or “pain”" autocomplete="off"></label></div>
+<p id="count" role="status"></p>
+<ul id="list"></ul>
+<noscript><p>Read the <a href="https://github.com/dcaste/marketing-copy/blob/main/marketing-copywriting/references/index.md">full technique library on GitHub</a>.</p></noscript>
+</div></section>
+
+<section class="band dark" id="install"><div class="in setup">
+<div>
+<h2>Install it in your agent</h2>
+<p class="lead">The skill is one self-contained folder. Pick your agent, run the commands from your project’s root, then restart or reload the agent.</p>
+<p class="note">Using something else? Copy the <code>marketing-copywriting/</code> folder, including <code>references/</code>, into that agent’s skills directory.</p>
+</div>
+<div>
+<div class="chips" id="agents" role="group" aria-label="Agent"></div>
+<div class="box"><div><span id="where"></span><button class="copy" id="copycmd">Copy</button></div><pre tabindex="0" aria-label="Install commands"><code id="cmd"></code></pre></div>
+<p class="note">It runs only when you ask for it by name. In Claude Code, type <code>/marketing-copywriting</code>. In other agents, name the skill in your request.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Five ways to ask</h2>
+<p class="lead">Add product, audience, channel or tone if you have them. None are required.</p>
+<ul id="asks"></ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+<div><h2>Put a technique behind your next headline</h2><p>Free and open source. MIT © Dax Castellón</p></div>
+<div class="act"><a class="btn fill" href="#install">Install the skill</a><a class="btn" href="https://github.com/dcaste/marketing-copy">View on GitHub</a></div>
+</div></footer>
+
+<script src="techniques.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const techniques = window.TECHNIQUES;
+const entry = 'https://github.com/dcaste/marketing-copy/blob/main/marketing-copywriting/references/';
+
+// Renders a row of toggle buttons and calls pick(index) on click.
+function chips(id, names, pick) {
+  const row = $(id);
+  row.innerHTML = names.map((n, i) => `<button type="button" data-i="${i}">${esc(n)}</button>`).join('');
+  const set = i => { [...row.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); pick(i); };
+  row.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(+b.dataset.i); });
+  set(0);
+}
+
+async function copy(button, text) {
+  try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; }
+  catch { button.textContent = 'Select and copy'; }
+  setTimeout(() => button.textContent = 'Copy', 1800);
+}
+
+// Hero: one weak line, rewritten by technique.
+const lines = [
+  ['Antithesis', 'Messy receipts. Clean books.'],
+  ['Asyndeton', 'Receipts in, books balanced, weekend back.'],
+  ['Stop the Pain', 'Stop spending Sundays with your receipts. We sort them for you.'],
+  ['What If?', 'What if your books were ready before tax season? We keep them ready.'],
+  ['This Into That', 'We turn your shoebox of receipts into books you can read.'],
+  ['Goal, Not Pain', 'Books you can read, not a shoebox you avoid.'],
+];
+chips('demo', lines.map(l => l[0]), i => {
+  const [name, line] = lines[i];
+  $('new').textContent = line;
+  $('why').innerHTML = `<b>${esc(name)}${/\W$/.test(name) ? '' : '.'}</b> ${esc(techniques.find(t => t.name === name).rule)}`;
+});
+
+// Library: a group at a time; a search covers every group.
+const short = ['Sound & rhythm', 'Meaning & contrast', 'Tone & personality', 'Persuasion structures', 'Positioning & pain'];
+let group = 0;
+function show() {
+  const q = $('q').value.trim().toLowerCase();
+  const hits = techniques.filter(t => q
+    ? `${t.name} ${t.rule} ${t.example} ${t.stage}`.toLowerCase().includes(q)
+    : group === short.length || t.group === group);
+  $('count').textContent = q
+    ? (hits.length ? `${hits.length} of 63 match “${$('q').value.trim()}”` : 'No matches. Try a shorter word, or clear the search to browse by group.')
+    : `${hits.length} techniques`;
+  $('list').innerHTML = hits.map(t => `<li><h3><a href="${entry}${esc(t.path)}">${esc(t.name)}</a></h3><p>${esc(t.rule)}</p><p class="eg">${esc(t.example)}</p><small>${esc(t.stage)}</small></li>`).join('');
+}
+chips('groups', [...short, 'All 63'], i => { group = i; $('q').value = ''; show(); });
+$('q').addEventListener('input', show);
+
+// Install
+const agents = [['Claude Code', '.claude/skills'], ['Codex CLI', '.agents/skills'], ['Cursor', '.cursor/skills'], ['Gemini CLI', '.gemini/skills'], ['Pi', '.agents/skills']];
+chips('agents', agents.map(a => a[0]), i => {
+  const dir = agents[i][1];
+  $('where').textContent = `Installs to ${dir}/`;
+  $('cmd').textContent = `git clone https://github.com/dcaste/marketing-copy &&
+mkdir -p ${dir} &&
+cp -r marketing-copy/marketing-copywriting ${dir}/ &&
+rm -rf marketing-copy`;
+});
+$('copycmd').addEventListener('click', e => copy(e.currentTarget, $('cmd').textContent));
+
+// Prompts
+const asks = [
+  ['Start from a goal', 'Recommends techniques, then writes', 'Write three homepage headlines to get demo bookings for a payroll app for small businesses.'],
+  ['Fix a weak line', 'Diagnoses before it rewrites', 'Improve this line for a bookkeeping service: “We make accounting easy.” Our goal is more consultation bookings.'],
+  ['Explore directions', 'Notes the risks along the range', 'I need a bold campaign direction for a reusable water bottle. Give me options from safe to provocative.'],
+  ['Name a technique', 'Uses it directly', 'Give me four Antithesis taglines for a project-management tool. Tone: confident, not corporate.'],
+  ['Skip the explanation', 'One-line recommendation, then copy', 'Direct mode: give me three email subject lines for a spring restaurant promotion. Playful tone.'],
+];
+$('asks').innerHTML = asks.map(([t, d, p], i) => `<li><h3>${t}<span style="font-weight:400">${d}</span></h3><p>${p}</p><button type="button" class="copy" data-i="${i}" aria-label="Copy prompt: ${t}">Copy</button></li>`).join('');
+$('asks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) copy(b, `Use the marketing-copywriting skill. ${asks[b.dataset.i][2]}`); });
+}
+</script>
+</body>
+</html>
