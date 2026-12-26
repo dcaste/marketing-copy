@@ -23,7 +23,13 @@ When you ask to change or expand a copy option later, the skill keeps the same t
 
 ## How to use it
 
-Copy the `marketing-copywriting/` directory, including `references/`, into your agent's skills directory. The directory is self-contained, so the same copy works across agents.
+Install the skill with `npx`:
+
+```bash
+npx skills add https://github.com/dcaste/marketing-copy
+```
+
+Or copy the `marketing-copywriting/` directory, including `references/`, into your agent's skills directory. The directory is self-contained, so the same copy works across agents.
 
 | Agent | Project install location |
 | --- | --- |

@@ -183,7 +183,7 @@ html{scroll-behavior:smooth}
 <section class="band dark" id="install"><div class="in setup">
 <div>
 <h2>Install it in your agent</h2>
-<p class="lead">The skill is one self-contained folder. Pick your agent, run the commands from your project’s root, then restart or reload the agent.</p>
+<p class="lead">Run the <code>npx</code> command, or pick your agent to copy the self-contained folder into your project’s root. Then restart or reload the agent.</p>
 <p class="note">Using something else? Copy the <code>marketing-copywriting/</code> folder, including <code>references/</code>, into that agent’s skills directory.</p>
 </div>
 <div>
@@ -260,9 +260,14 @@ chips('groups', [...short, 'All 63'], i => { group = i; $('q').value = ''; show(
 $('q').addEventListener('input', show);
 
 // Install
-const agents = [['Claude Code', '.claude/skills'], ['Codex CLI', '.agents/skills'], ['Cursor', '.cursor/skills'], ['Gemini CLI', '.gemini/skills'], ['Pi', '.agents/skills']];
+const agents = [['npx', null], ['Claude Code', '.claude/skills'], ['Codex CLI', '.agents/skills'], ['Cursor', '.cursor/skills'], ['Gemini CLI', '.gemini/skills'], ['Pi', '.agents/skills']];
 chips('agents', agents.map(a => a[0]), i => {
   const dir = agents[i][1];
+  if (!dir) {
+    $('where').textContent = 'Install with npx';
+    $('cmd').textContent = 'npx skills add https://github.com/dcaste/marketing-copy';
+    return;
+  }
   $('where').textContent = `Installs to ${dir}/`;
   $('cmd').textContent = `git clone https://github.com/dcaste/marketing-copy &&
 mkdir -p ${dir} &&
